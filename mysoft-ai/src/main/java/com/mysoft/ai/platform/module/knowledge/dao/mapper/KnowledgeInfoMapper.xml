@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+
+<mapper namespace="com.mysoft.ai.platform.module.knowledge.dao.mapper.KnowledgeInfoMapper">
+
+    <select id="selectPage"
+            resultType="com.mysoft.ai.platform.module.knowledge.dao.entity.KnowledgeInfoEntity">
+        select * from ai_knowledge_info aki left join ai_knowledge ak on aki.knowledge_id = ak.id
+        <where>
+            <if test="fileName != null and fileName != ''">
+                and aki.file_name like CONCAT(CONCAT('%', #{fileName}),'%')
+            </if>
+            <if test="status != null">
+                and aki.status = #{status}
+            </if>
+        </where>
+
+    </select>
+
+</mapper>

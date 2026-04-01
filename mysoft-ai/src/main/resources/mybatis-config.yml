@@ -1,0 +1,41 @@
+#mybatis
+#mybatis:
+# mapper-locations:
+#   - classpath*:/mapper/**/*.xml
+#   - classpath*:com/mysoft/**/mapper/*.xml
+# configuration:
+#   #关闭控制台输出
+#   log-impl: org.apache.ibatis.logging.nologging.NoLoggingImpl
+
+mybatis-plus-join:
+  #是否打印 mybatis plus join banner 默认true
+  banner: true
+  #全局启用副表逻辑删除(默认true) 关闭后关联查询不会加副表逻辑删除
+  sub-table-logic: true
+  #拦截器MappedStatement缓存(默认true)
+  ms-cache: true
+  #表别名(默认 t)
+  table-alias: t
+
+#mybatis
+mybatis-plus:
+  mapper-locations:
+    - classpath*:/mapper/**/*.xml
+    - classpath*:com/mysoft/**/mapper/*.xml
+  #实体扫描，多个package用逗号或者分号分隔
+  typeAliasesPackage: com.mysoft.*.entity
+  global-config:
+    #数据库相关配置
+    db-config:
+      #主键类型  AUTO:"数据库ID自增", INPUT:"用户输入ID", ID_WORKER:"全局唯一ID (数字类型唯一ID)", UUID:"全局唯一ID UUID";
+      id-type: ASSIGN_ID
+      logic-delete-value: 1
+      logic-not-delete-value: 0
+    banner: false
+  #原生配置
+  configuration:
+    map-underscore-to-camel-case: true
+    cache-enabled: false
+    call-setters-on-nulls: true
+    jdbc-type-for-null: 'null'
+    log-impl: org.apache.ibatis.logging.stdout.StdOutImpl

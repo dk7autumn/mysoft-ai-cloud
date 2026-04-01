@@ -1,0 +1,53 @@
+server:
+  address: 0.0.0.0
+  compression:
+    enabled: true
+  tomcat:
+    max-swallow-size: -1
+
+spring:
+  servlet:
+    multipart:
+      max-file-size: 100MB
+      max-request-size: 100MB
+      enabled: true
+  main:
+    allow-bean-definition-overriding: true
+  web:
+    locale: zh_CN
+  mvc:
+    format:
+      date: yyyy-MM-dd HH:mm:ss
+  jackson:
+    date-format: yyyy-MM-dd HH:mm:ss
+    time-zone: GMT+8
+    serialization:
+      write-dates-as-timestamps: false
+
+  application:
+    name: mysoft-ai
+  profiles:
+    active: local
+  config:
+    import:
+      - classpath:mybatis-config.yml
+#      - nacos:application-sentinel.yaml
+#      - nacos:application-feign.yaml
+#      - nacos:application-platform.yaml
+#
+#  cloud:
+#    nacos:
+#      username: nacos
+#      password: nacos
+#      discovery:
+#        server-addr: 127.0.0.1:8848
+#        namespace: mysoft
+#        group: DEFAULT_GROUP
+#      config:
+#        server-addr: 127.0.0.1:8848
+#        file-extension: yaml
+#        namespace: mysoft
+#        group: DEFAULT_GROUP
+#        refresh-enabled: true
+#        import-check:
+#          enabled: true
